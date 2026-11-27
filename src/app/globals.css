@@ -3813,3 +3813,357 @@ html:has(.wm) { scrollbar-gutter: stable; }
   .wm-veil, .wm-mark, .wm.is-leaving .wm-mark { transition: none; }
   .wm { opacity: 1; transition: none; }
 }
+
+/* ---- Web design page (/web-design, /ja/web-design) — readability redesign 2026-10-26 ----
+   No rules anywhere: things are grouped by space, tone (white / #f5f5f5 / one dark card) and type
+   weight. Icons share the homepage services drawing (thin 1px line, round caps). Entrances are
+   time-based CSS, started once by an IntersectionObserver (WebDesignClient); no scroll listener.
+   Everything is visible without JS: the hidden/collapsed states exist only under html.wd-js, which the
+   page's own inline script sets, and never under prefers-reduced-motion. */
+/* Professional sans and the homepage services' brand fields (2026-10-26): Inter / Hiragino Sans,
+   navy, gold, red and charcoal from the Folio plates, flat colour, no shadows, small radii. */
+.wd {
+  --wd-ink: #233452;
+  --wd-navy: #233452;
+  --wd-gold: #ccb718;
+  --wd-gold-text: #6e6400;
+  --wd-red: #b73d3d;
+  --wd-charcoal: #333;
+  font-family: var(--wd-sans), 'Hiragino Sans', 'Noto Sans JP', system-ui, sans-serif;
+  color: #1f2430;
+}
+.wd h1,
+.wd h2,
+.wd h3,
+.wd .wd-price-amt { font-weight: 600; letter-spacing: -0.02em; }
+.wd .eyebrow { font-family: inherit; font-weight: 600; color: var(--wd-navy); }
+/* each card's icon takes the next brand field in turn */
+.wd-card { --wd-accent: var(--wd-navy); --wd-tint: #e4e8ef; }
+.wd-card:nth-child(4n + 2) { --wd-accent: var(--wd-red); --wd-tint: #f6e3e3; }
+.wd-card:nth-child(4n + 3) { --wd-accent: var(--wd-gold-text); --wd-tint: #f5f0cc; }
+.wd-card:nth-child(4n + 4) { --wd-accent: var(--wd-charcoal); --wd-tint: #e9e9e9; }
+
+.wd-ic {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wd-tick {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* entrances */
+@media (prefers-reduced-motion: no-preference) {
+  .wd-js .wd-r {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 90ms),
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 90ms);
+  }
+  .wd-js .wd-r.is-in {
+    opacity: 1;
+    transform: none;
+  }
+  .wd-js .wd-r.wd-now {
+    transition: none;
+  }
+}
+
+/* cards */
+.wd-card {
+  width: 100%;
+  padding: 26px 24px;
+  border-radius: 6px;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.wd-card--grey { background: #f5f5f5; }
+.wd-card--white { background: #fff; }
+.wd-card--row { display: block; }
+@media (min-width: 640px) {
+  .wd-card { padding: 30px 30px; }
+  .wd-card--row { display: flex; align-items: flex-start; gap: 22px; }
+}
+.wd-card:hover,
+.wd-card:focus-within {
+  transform: translateY(-3px);
+}
+
+.wd-badge {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 6px;
+  background: var(--wd-tint, #e4e8ef);
+  color: var(--wd-accent, var(--wd-navy));
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+.wd-badge--grey { background: var(--wd-tint, #e4e8ef); }
+.wd-badge--sm { width: 46px; height: 46px; }
+.wd-badge--sm .wd-ic { width: 26px; height: 26px; }
+.wd-card:hover .wd-badge,
+.wd-card:focus-within .wd-badge {
+  background: var(--wd-accent, var(--wd-navy));
+  color: #fff;
+}
+.wd-card--row .wd-badge { margin-bottom: 18px; }
+@media (min-width: 640px) { .wd-card--row .wd-badge { margin-bottom: 0; } }
+
+.wd-num {
+  font-size: 34px;
+  line-height: 1;
+  color: #b9b9b9;
+}
+
+/* buttons and links */
+.wd-btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 4px;
+  background: var(--wd-navy);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+.wd-btn:hover { background: #2f4569; }
+.wd-btn:focus-visible,
+.wd-link:focus-visible,
+.wd-plan-cta:focus-visible,
+.wd-faq-q:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
+}
+.wd-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--wd-navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+.wd-link svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s ease;
+}
+.wd-link:hover svg { transform: translateX(5px); }
+
+/* plan labels: one-off vs monthly */
+.wd-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 4px;
+  background: #e4e8ef;
+  color: var(--wd-navy);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.wd-tag--loop { background: #f5f0cc; color: var(--wd-gold-text); }
+.wd-tag .wd-tick { width: 14px; height: 14px; }
+
+/* plan cards */
+.wd-plan {
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+}
+.wd-plan--monthly { background: #fff; }
+.wd-plan--monthly .wd-badge { background: #f5f5f5; }
+.wd-plan-name {
+  margin-top: 26px;
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #555;
+}
+.wd-price { margin-top: 10px; }
+.wd-price-vis { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+.wd-price-lead,
+.wd-price-unit { font-size: 16px; color: #555; }
+.wd-price-amt { font-size: 44px; line-height: 1.05; letter-spacing: -0.5px; }
+.wd-price-tax { display: block; margin-top: 4px; font-size: 12px; letter-spacing: 1px; color: #666; }
+.wd-plan-body { margin-top: 18px; line-height: 1.6; color: #222; }
+.wd-incl {
+  display: grid;
+  gap: 12px;
+  margin: 22px 0 30px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: #333;
+}
+.wd-incl li { display: flex; align-items: flex-start; gap: 12px; }
+.wd-incl .wd-tick { margin-top: 3px; color: var(--wd-accent, var(--wd-navy)); stroke-width: 2; }
+.wd-incl--inherit { color: #666; font-style: italic; }
+.wd-plan-cta {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 11px 22px;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--wd-navy);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.wd-plan-cta:hover { background: var(--wd-navy); color: #fff; }
+
+/* the recommended plan: the one dark card */
+.wd-plan--featured {
+  --wd-accent: #fff;
+  background: var(--wd-navy);
+  color: #fff;
+}
+.wd-plan--featured .wd-incl .wd-tick { color: var(--wd-gold); }
+.wd-plan--featured .wd-badge { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.wd-plan--featured:hover .wd-badge,
+.wd-plan--featured:focus-within .wd-badge { background: #fff; color: var(--wd-ink); }
+.wd-plan--featured .wd-plan-name,
+.wd-plan--featured .wd-price-lead,
+.wd-plan--featured .wd-price-unit,
+.wd-plan--featured .wd-price-tax { color: rgba(255, 255, 255, 0.72); }
+.wd-plan--featured .wd-plan-body { color: rgba(255, 255, 255, 0.88); }
+.wd-plan--featured .wd-incl { color: rgba(255, 255, 255, 0.92); }
+.wd-plan--featured .wd-incl--inherit { color: rgba(255, 255, 255, 0.66); }
+.wd-plan--featured .wd-plan-cta:hover { background: #e6e6e6; color: #000; }
+.wd-plan--featured .wd-plan-cta:focus-visible,
+.wd-plan--featured .wd-pop:focus-visible { outline-color: #fff; }
+.wd-pop {
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: var(--wd-gold);
+  color: #1f2430;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
+  .wd-plan--featured { padding-top: 38px; padding-bottom: 38px; }
+}
+
+/* add-ons: one quiet grey block, a name and a price per row, rows set apart by space (no rules) */
+.wd-addons {
+  max-width: 760px;
+  padding: 26px 28px 14px;
+  border-radius: 6px;
+  background: #f5f5f5;
+}
+.wd-addon-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 10px 0;
+  line-height: 1.5;
+}
+.wd-addon-row .wd-addon-price {
+  flex: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--wd-navy);
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .wd-addons { padding: 22px 20px 10px; }
+  .wd-addon-row { flex-direction: column; gap: 2px; }
+}
+
+/* add-ons (earlier tile layout) */
+.wd-addon {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+}
+.wd-addon-name { flex: 1; font-size: 16px; line-height: 1.45; }
+.wd-addon-price { font-size: 22px; line-height: 1.2; }
+
+/* questions */
+.wd-faq { display: grid; gap: 10px; }
+.wd-faq-item { background: #f5f5f5; border-radius: 6px; overflow: hidden; }
+.wd-faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 22px 24px;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 19px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.wd-faq-q:hover { background: rgba(0, 0, 0, 0.035); }
+.wd-faq-q:focus-visible { outline-offset: -3px; }
+.wd-faq-mark {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.wd-faq-item.is-open .wd-faq-mark { transform: rotate(45deg); }
+.wd-faq-panel { display: grid; grid-template-rows: 1fr; }
+.wd-faq-inner { min-height: 0; overflow: hidden; }
+.wd-faq-inner p { padding: 0 24px 24px; max-width: 720px; line-height: 1.7; color: #444; }
+.wd-js .wd-faq-panel {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.45s;
+}
+.wd-js .wd-faq-item.is-open .wd-faq-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wd-card,
+  .wd-badge,
+  .wd-link svg,
+  .wd-faq-mark,
+  .wd-js .wd-faq-panel { transition: none; }
+  .wd-card:hover,
+  .wd-card:focus-within { transform: none; }
+}
+
+/* phones: the page frame is wide (section 40px + container 40px); give the cards the room */
+@media (max-width: 639px) {
+  .wd section { padding-left: 0; padding-right: 0; }
+  .wd .container-x { padding: 0 20px; }
+  .wd-price-amt { font-size: 40px; }
+}
