@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { Italiana, Oswald, Cormorant_Garamond, Archivo_Black, Inter, Fraunces, Karla } from 'next/font/google'
+import { italiana, oswald, cormorant, archivo, showcaseInter as inter, fraunces, karla } from '@/fonts'
 import type { Locale } from '@/i18n/config'
 
 // Explore — "Showcase": three fictional-brand studies (Performance / Hospitality /
@@ -11,14 +11,6 @@ import type { Locale } from '@/i18n/config'
 // purpose: one progress value drives every scene, the two transitions, the stage
 // ground colour, the index rail and the notes column, and scrolling back rewinds.
 // Styles live in globals.css under "Explore — Showcase".
-
-const italiana = Italiana({ weight: '400', subsets: ['latin'], variable: '--font-italiana', display: 'swap' })
-const oswald = Oswald({ weight: '700', subsets: ['latin'], variable: '--font-oswald', display: 'swap' })
-const cormorant = Cormorant_Garamond({ weight: ['400', '500'], style: ['normal', 'italic'], subsets: ['latin'], variable: '--font-cormorant', display: 'swap' })
-const archivo = Archivo_Black({ weight: '400', subsets: ['latin'], variable: '--font-archivo', display: 'swap' })
-const inter = Inter({ weight: ['400', '500', '600'], subsets: ['latin'], variable: '--font-inter', display: 'swap' })
-const fraunces = Fraunces({ weight: ['300', '400'], style: ['normal', 'italic'], subsets: ['latin'], variable: '--font-fraunces', display: 'swap' })
-const karla = Karla({ weight: ['400', '500'], subsets: ['latin'], variable: '--font-karla', display: 'swap' })
 
 const CH = [
   { start: 0.0, end: 0.3 },

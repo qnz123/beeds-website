@@ -1,6 +1,6 @@
 'use client'
 
-import { Bodoni_Moda, Reenie_Beanie } from 'next/font/google'
+import { bodoni, reenie } from '@/fonts'
 import { useRouter } from 'next/navigation'
 import React, { useEffect, useRef, useState } from 'react'
 import CassetteMark from '@/components/CassetteMark'
@@ -11,8 +11,7 @@ import { mountWater, type Water } from '@/lib/water'
 
 // Drawn into the water on canvas, so they are only ever used by family name (see mountWater).
 // Bodoni Moda with its optical-size axis, as in the study: at this size it picks the display cut.
-const bodoni = Bodoni_Moda({ subsets: ['latin'], axes: ['opsz'], display: 'swap' })
-const reenie = Reenie_Beanie({ subsets: ['latin'], weight: '400', display: 'swap' })
+// Both are loaded from src/fonts.
 
 // /watermark/ and /ja/watermark/: the underwater landing page, and the way into the site. Entering
 // at / or /ja/, a visitor is shown this page at that same address (middleware.ts), and ENTER THE

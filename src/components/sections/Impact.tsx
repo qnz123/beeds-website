@@ -4,16 +4,15 @@
 // before launch. Kept as top-of-file consts per the project's section convention.
 
 import Image from 'next/image'
-import { JetBrains_Mono } from 'next/font/google'
+import { mono } from '@/fonts'
 import React, { memo, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { whenPassedUnseen } from '@/lib/passedUnseen'
 import { addCTrail, bakeStickers, balanceShades, CRAFT_END, CRAFT_LAND, CRAFT_SVG, playCraft, restCraft } from './craftHeadline'
 
-// preload: false — first used by the data block ~4,400px down; a preload made every page
+// The mono face (src/fonts) has preload: false — first used by the data block ~4,400px down; a preload made every page
 // (via the '/' prefetch) download it and competed with the hero on first paint.
-const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--ic-mono', display: 'swap', preload: false })
 
 /** A KPI figure: `value` is the authored display string (also the sr-only source
  *  of truth); `target`/`prefix`/`suffix`/`decimals` describe how to count it up

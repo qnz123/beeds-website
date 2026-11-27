@@ -2,7 +2,7 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import type { Locale } from '@/i18n/config'
 // Same sans as the web design page, so the two read as one section of the site.
-import { inter } from '@/components/WebDesignPage'
+import { wdInter as inter } from '@/fonts'
 
 // Questions people actually type into Google about getting a website made (from autocomplete, 2026-11-27:
 // cost, 相場, 内訳, timeline, redesign, campaign sites, choosing a studio), each answered on the page in

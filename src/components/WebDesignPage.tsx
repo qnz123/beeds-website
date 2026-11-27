@@ -3,12 +3,10 @@ import Footer from '@/components/Footer'
 import type { Locale } from '@/i18n/config'
 import { WdMotion, WdFaq } from '@/components/WebDesignClient'
 import { WdIcon, WdLoop, WdTick, type WdIconName } from '@/components/WebDesignIcons'
-import { Inter } from 'next/font/google'
-
 // A clean, professional sans for this page only (his ask, 2026-10-26: friendly, then "a little less
 // friendly, more professional"); the rest of the site keeps the house serif. Japanese falls through
-// to Hiragino Sans, then the system sans.
-export const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--wd-sans', display: 'swap' })
+// to Hiragino Sans, then the system sans. The font files live in src/fonts.
+import { wdInter as inter } from '@/fonts'
 
 // The web design service page (2026-10-26): the one page written for what people type into Google
 // ("website design Tokyo", "東京 ホームページ制作"). Same editorial wireframe as /about: a lede, then

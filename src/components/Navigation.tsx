@@ -1,6 +1,6 @@
 'use client'
 
-import { Bodoni_Moda } from 'next/font/google'
+import { bodoni as wordmark } from '@/fonts'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import React, { useEffect, useRef, useState } from 'react'
@@ -13,8 +13,7 @@ import { PLACE_KEY, ROOM_KEY } from '@/lib/introReload'
 
 // The BEEDS wordmark, as the intro sets it (src/lib/water.ts): Bodoni Moda 700 at its display
 // optical size, letters drawn in by -0.08em (his logotype pick, 2026-09-21). next/font serves this
-// face once for the whole site, so it is shared with the intro page rather than loaded twice.
-const wordmark = Bodoni_Moda({ subsets: ['latin'], axes: ['opsz'], display: 'swap' })
+// face once for the whole site (src/fonts), so it is shared with the intro page rather than loaded twice.
 
 // Locale-aware nav. `lang` picks the copy; `switchHref` is the counterpart URL
 // for the language toggle (the other-language version of the current page).
